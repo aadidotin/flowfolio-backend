@@ -135,7 +135,8 @@ switch_to "$RELDIR"
 if [ "$RUN_MIGRATE" -eq 1 ]; then
     say "Running database migrations (alembic upgrade head)"
 
-    if ! ssh "$SERVER" "cd '$RELDIR' && .venv/bin/alembic upgrade head"; then
+    # if ! ssh "$SERVER" "cd '$RELDIR' && .venv/bin/alembic upgrade head"; then
+    if ! ssh "$SERVER" "cd '$RELDIR' && set -a && source /etc/$APP/.env && set +a && .venv/bin/alembic upgrade head"; then
         echo "Migration FAILED."
 
         if [ -n "$PREV" ]; then
