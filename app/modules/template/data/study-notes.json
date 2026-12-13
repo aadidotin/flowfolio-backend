@@ -1,0 +1,141 @@
+{
+  "id": "study-notes",
+  "name": "Study Notes",
+  "description": "Subjects broken into chapters and concepts, with prerequisites linked across chapters.",
+  "icon": "📚",
+  "color": "amber",
+  "category": "Learning",
+  "roots": [
+    {
+      "title": "Biology 101",
+      "icon": "🧬",
+      "color": "amber",
+      "children": [
+        {
+          "title": "Chapter 1 · Cells",
+          "children": [
+            {
+              "title": "Cell membrane",
+              "tags": [
+                "exam"
+              ]
+            },
+            {
+              "title": "Mitochondria",
+              "tags": [
+                "exam"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Chapter 2 · Genetics",
+          "children": [
+            {
+              "title": "DNA replication",
+              "tags": [
+                "exam"
+              ]
+            },
+            {
+              "title": "Mendelian inheritance"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 3 · Metabolism",
+          "children": [
+            {
+              "title": "Cellular respiration",
+              "tags": [
+                "exam"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exam prep",
+          "icon": "📝",
+          "notes": [
+            {
+              "title": "Checklist",
+              "content": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "taskList",
+                    "content": [
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": true
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Review chapter 1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": false
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Practice genetics problems"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": false
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Flashcards for metabolism"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Mitochondria",
+      "to": "Cellular respiration",
+      "type": "prerequisite"
+    },
+    {
+      "from": "DNA replication",
+      "to": "Mendelian inheritance",
+      "type": "related"
+    }
+  ]
+}

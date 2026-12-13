@@ -1,0 +1,11 @@
+# /etc/systemd/system/note-maker-maintenance.timer
+[Unit]
+Description=Daily Note Maker maintenance
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

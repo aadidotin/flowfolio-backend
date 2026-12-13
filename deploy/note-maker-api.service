@@ -1,0 +1,43 @@
+# /etc/systemd/system/note-maker-api.service — the API (uvicorn workers behind nginx).
+# See docs/Operations.md for installation and upgrades.
+[Unit]
+Description=Note Maker API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=notemaker
+Group=notemaker
+WorkingDirectory=/opt/note-maker/backend
+EnvironmentFile=/etc/note-maker/api.env
+# Workers: about 2 per CPU core. Each opens up to DATABASE_POOL_SIZE + DATABASE_MAX_OVERFLOW connections.
+# --proxy-headers trusts X-Forwarded-For only from nginx (127.0.0.1), so throttling sees real client IPs.
+# --no-access-log: the app writes its own access log (with request and user ids).
+# --ws-max-size: live sockets only ever receive small JSON messages (the app drops any over 4 KB).
+ExecStart=/opt/note-maker/backend/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 4 \
+    --proxy-headers --forwarded-allow-ips 127.0.0.1 \
+    --no-access-log --no-server-header \
+    --ws-max-size 65536 \
+    --timeout-graceful-shutdown 30
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=40
+
+# Hardening: read-only system, writable upload directory only.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/note-maker/upload
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

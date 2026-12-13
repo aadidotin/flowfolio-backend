@@ -1,0 +1,61 @@
+{
+  "id": "research-mapping",
+  "name": "Research Mapping",
+  "description": "Questions, sources and findings connected by evidence.",
+  "icon": "🔬",
+  "color": "cyan",
+  "category": "Research",
+  "roots": [
+    {
+      "title": "Research question",
+      "icon": "❓",
+      "description": "How does sleep affect memory consolidation?",
+      "color": "cyan",
+      "children": [
+        {
+          "title": "Literature",
+          "children": [
+            {
+              "title": "Walker 2017",
+              "tags": [
+                "paper"
+              ]
+            },
+            {
+              "title": "Stickgold 2005",
+              "tags": [
+                "paper"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Findings",
+          "children": [
+            {
+              "title": "REM supports procedural memory"
+            },
+            {
+              "title": "Slow-wave sleep and recall"
+            }
+          ]
+        },
+        {
+          "title": "Open questions"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "REM supports procedural memory",
+      "to": "Walker 2017",
+      "type": "references"
+    },
+    {
+      "from": "Slow-wave sleep and recall",
+      "to": "Stickgold 2005",
+      "type": "references"
+    }
+  ]
+}

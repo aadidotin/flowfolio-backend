@@ -1,0 +1,11 @@
+# /etc/systemd/system/note-maker-backup.timer
+[Unit]
+Description=Nightly Note Maker backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

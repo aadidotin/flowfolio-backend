@@ -1,0 +1,70 @@
+{
+  "id": "business-strategy",
+  "name": "Business Strategy",
+  "description": "Market, customers and initiatives aligned to strategic pillars.",
+  "icon": "📈",
+  "color": "rose",
+  "category": "Business",
+  "roots": [
+    {
+      "title": "2027 Strategy",
+      "icon": "📈",
+      "color": "rose",
+      "children": [
+        {
+          "title": "Market",
+          "children": [
+            {
+              "title": "Competitors"
+            },
+            {
+              "title": "Trends"
+            }
+          ]
+        },
+        {
+          "title": "Customers",
+          "children": [
+            {
+              "title": "SMB segment"
+            },
+            {
+              "title": "Enterprise segment"
+            }
+          ]
+        },
+        {
+          "title": "Initiatives",
+          "children": [
+            {
+              "title": "Self-serve onboarding"
+            },
+            {
+              "title": "Enterprise SSO"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Self-serve onboarding",
+      "to": "SMB segment",
+      "type": "related",
+      "label": "targets"
+    },
+    {
+      "from": "Enterprise SSO",
+      "to": "Enterprise segment",
+      "type": "related",
+      "label": "targets"
+    },
+    {
+      "from": "Trends",
+      "to": "Initiatives",
+      "type": "references",
+      "label": "informs"
+    }
+  ]
+}

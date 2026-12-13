@@ -1,0 +1,16 @@
+# /etc/systemd/system/note-maker-backup.service — run by note-maker-backup.timer.
+[Unit]
+Description=Note Maker backup (database dump + uploaded files)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=notemaker
+Group=notemaker
+Environment=ENV_FILE=/etc/note-maker/api.env BACKUP_DIR=/var/backups/note-maker RETENTION_DAYS=14
+ExecStart=/opt/note-maker/backend/deploy/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/note-maker

@@ -1,0 +1,61 @@
+{
+  "id": "pkm",
+  "name": "Personal Knowledge Management",
+  "description": "Areas, projects and resources — a flexible second brain.",
+  "icon": "🧠",
+  "color": "slate",
+  "category": "Personal",
+  "roots": [
+    {
+      "title": "Areas",
+      "icon": "🧭",
+      "children": [
+        {
+          "title": "Health"
+        },
+        {
+          "title": "Career"
+        },
+        {
+          "title": "Finances"
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "icon": "🎯",
+      "children": [
+        {
+          "title": "Run a half marathon"
+        },
+        {
+          "title": "Learn Spanish"
+        }
+      ]
+    },
+    {
+      "title": "Resources",
+      "icon": "📦",
+      "children": [
+        {
+          "title": "Training plans"
+        },
+        {
+          "title": "Book notes"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Run a half marathon",
+      "to": "Health",
+      "type": "related"
+    },
+    {
+      "from": "Run a half marathon",
+      "to": "Training plans",
+      "type": "uses"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "software-architecture",
+  "name": "Software Architecture",
+  "description": "Services, data stores and integrations with their dependencies mapped out.",
+  "icon": "🏗️",
+  "color": "violet",
+  "category": "Engineering",
+  "roots": [
+    {
+      "title": "Platform",
+      "icon": "🏗️",
+      "color": "violet",
+      "children": [
+        {
+          "title": "Clients",
+          "children": [
+            {
+              "title": "Web app"
+            },
+            {
+              "title": "Mobile app"
+            }
+          ]
+        },
+        {
+          "title": "Services",
+          "children": [
+            {
+              "title": "API Gateway",
+              "tags": [
+                "edge"
+              ]
+            },
+            {
+              "title": "Auth Service",
+              "tags": [
+                "security"
+              ]
+            },
+            {
+              "title": "Billing Service"
+            },
+            {
+              "title": "Notification Service"
+            }
+          ]
+        },
+        {
+          "title": "Data",
+          "children": [
+            {
+              "title": "Primary DB",
+              "tags": [
+                "postgres"
+              ]
+            },
+            {
+              "title": "Cache",
+              "tags": [
+                "redis"
+              ]
+            },
+            {
+              "title": "Event Bus",
+              "tags": [
+                "kafka"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Web app",
+      "to": "API Gateway",
+      "type": "depends-on"
+    },
+    {
+      "from": "Mobile app",
+      "to": "API Gateway",
+      "type": "depends-on"
+    },
+    {
+      "from": "API Gateway",
+      "to": "Auth Service",
+      "type": "uses"
+    },
+    {
+      "from": "Billing Service",
+      "to": "Event Bus",
+      "type": "uses",
+      "label": "publishes"
+    },
+    {
+      "from": "Notification Service",
+      "to": "Event Bus",
+      "type": "uses",
+      "label": "subscribes"
+    },
+    {
+      "from": "Billing Service",
+      "to": "Primary DB",
+      "type": "depends-on"
+    }
+  ]
+}

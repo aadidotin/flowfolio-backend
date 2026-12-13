@@ -1,0 +1,261 @@
+{
+  "id": "programming",
+  "name": "Programming Knowledge Base",
+  "description": "Languages, frameworks and databases — organised by discipline and cross-linked by dependency.",
+  "icon": "💻",
+  "color": "blue",
+  "category": "Engineering",
+  "roots": [
+    {
+      "title": "Programming",
+      "icon": "💻",
+      "description": "Everything I know about building software.",
+      "color": "blue",
+      "children": [
+        {
+          "title": "Backend Development",
+          "icon": "🗄️",
+          "description": "Server-side languages, frameworks and APIs.",
+          "children": [
+            {
+              "title": "PHP",
+              "tags": [
+                "language"
+              ],
+              "children": [
+                {
+                  "title": "Laravel",
+                  "description": "Batteries-included PHP web framework.",
+                  "tags": [
+                    "framework"
+                  ],
+                  "links": [
+                    {
+                      "title": "Laravel docs",
+                      "url": "https://laravel.com/docs"
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "title": "Request lifecycle",
+                      "content": {
+                        "type": "doc",
+                        "content": [
+                          {
+                            "type": "heading",
+                            "attrs": {
+                              "level": 2
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Request lifecycle"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Requests enter through "
+                              },
+                              {
+                                "type": "text",
+                                "text": "public/index.php",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": ", pass the HTTP kernel and middleware, then hit the router."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "Service providers boot first"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "Middleware wraps the route"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "title": "Symfony",
+                  "tags": [
+                    "framework"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Python",
+              "tags": [
+                "language"
+              ],
+              "notes": [
+                {
+                  "title": "Why Python",
+                  "content": {
+                    "type": "doc",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Readable syntax, huge ecosystem, first-class for "
+                          },
+                          {
+                            "type": "text",
+                            "text": "data work",
+                            "marks": [
+                              {
+                                "type": "highlight"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "title": "Django",
+                  "tags": [
+                    "framework"
+                  ]
+                },
+                {
+                  "title": "FastAPI",
+                  "description": "Async Python APIs with type-driven validation.",
+                  "tags": [
+                    "framework"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "REST APIs",
+              "icon": "🔌",
+              "description": "Resource-oriented HTTP API design."
+            }
+          ]
+        },
+        {
+          "title": "Frontend Development",
+          "icon": "🎨",
+          "children": [
+            {
+              "title": "JavaScript",
+              "tags": [
+                "language"
+              ]
+            },
+            {
+              "title": "TypeScript",
+              "tags": [
+                "language"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Database Management",
+          "icon": "🧮",
+          "children": [
+            {
+              "title": "MySQL",
+              "tags": [
+                "database"
+              ]
+            },
+            {
+              "title": "PostgreSQL",
+              "tags": [
+                "database"
+              ]
+            },
+            {
+              "title": "MongoDB",
+              "tags": [
+                "database"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Analytics",
+          "icon": "📊"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "FastAPI",
+      "to": "PostgreSQL",
+      "type": "uses"
+    },
+    {
+      "from": "Laravel",
+      "to": "REST APIs",
+      "type": "implements"
+    },
+    {
+      "from": "Python",
+      "to": "Data Analytics",
+      "type": "related"
+    },
+    {
+      "from": "TypeScript",
+      "to": "JavaScript",
+      "type": "depends-on",
+      "label": "superset of"
+    },
+    {
+      "from": "Django",
+      "to": "PostgreSQL",
+      "type": "uses"
+    }
+  ]
+}

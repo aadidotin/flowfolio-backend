@@ -1,0 +1,130 @@
+{
+  "id": "project-planning",
+  "name": "Project Planning",
+  "description": "Goals, milestones and workstreams with their dependencies.",
+  "icon": "🗓️",
+  "color": "emerald",
+  "category": "Business",
+  "roots": [
+    {
+      "title": "Website relaunch",
+      "icon": "🚀",
+      "color": "emerald",
+      "children": [
+        {
+          "title": "Goals",
+          "children": [
+            {
+              "title": "Increase signups"
+            },
+            {
+              "title": "Faster load times"
+            }
+          ]
+        },
+        {
+          "title": "Milestones",
+          "children": [
+            {
+              "title": "M1 · Discovery",
+              "tags": [
+                "done"
+              ]
+            },
+            {
+              "title": "M2 · Design",
+              "tags": [
+                "in-progress"
+              ]
+            },
+            {
+              "title": "M3 · Build"
+            },
+            {
+              "title": "M4 · Launch"
+            }
+          ]
+        },
+        {
+          "title": "Risks",
+          "children": [
+            {
+              "title": "Content migration"
+            }
+          ]
+        },
+        {
+          "title": "Meeting notes",
+          "icon": "🗒️",
+          "notes": [
+            {
+              "title": "Kickoff",
+              "content": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "heading",
+                    "attrs": {
+                      "level": 2
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kickoff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Agreed on scope and a "
+                      },
+                      {
+                        "type": "text",
+                        "text": "Q3",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " launch."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "M2 · Design",
+      "to": "M1 · Discovery",
+      "type": "depends-on"
+    },
+    {
+      "from": "M3 · Build",
+      "to": "M2 · Design",
+      "type": "depends-on"
+    },
+    {
+      "from": "M4 · Launch",
+      "to": "M3 · Build",
+      "type": "depends-on"
+    },
+    {
+      "from": "Content migration",
+      "to": "M3 · Build",
+      "type": "related",
+      "label": "threatens"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "getting-started",
+  "name": "Getting started",
+  "description": "A short tour of Lattice. Try each card, then archive or delete this workspace whenever you like.",
+  "icon": "👋",
+  "color": "emerald",
+  "category": "Guide",
+  "roots": [
+    {
+      "title": "Start here",
+      "icon": "👋",
+      "color": "emerald",
+      "description": "This workspace is a short tour. Work through the cards on the right, then archive or delete it whenever you like.",
+      "children": [
+        {
+          "title": "Find your way around",
+          "icon": "🧭",
+          "description": "Drag the background (or hold Space and drag) to pan, and scroll to zoom. Shift + 1 fits everything on screen. Press ? for every shortcut."
+        },
+        {
+          "title": "Build a hierarchy",
+          "icon": "🌳",
+          "description": "Select a card, then press Tab for a subtopic or Enter for a sibling. F2 renames, Del deletes. Drag cards anywhere you like.",
+          "children": [
+            {
+              "title": "A subtopic",
+              "description": "Press . on a parent to collapse or expand its branch."
+            },
+            {
+              "title": "Another subtopic",
+              "description": "Reorder siblings with ⌘/Ctrl + ↑ or ↓, or press M to move a topic under another parent."
+            }
+          ]
+        },
+        {
+          "title": "Connect ideas",
+          "icon": "🔗",
+          "description": "Press C on a card and pick another topic to link them across branches. A link has a type, such as depends on, uses or references."
+        },
+        {
+          "title": "Notes & resources",
+          "icon": "📝",
+          "description": "Press I to open the details panel: write notes and attach links, images, files and code snippets.",
+          "tags": [
+            "tip"
+          ],
+          "notes": [
+            {
+              "title": "Try the editor",
+              "content": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Notes support "
+                      },
+                      {
+                        "type": "text",
+                        "text": "bold",
+                        "marks": [
+                          {
+                            "type": "bold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "text",
+                        "text": "highlights",
+                        "marks": [
+                          {
+                            "type": "highlight"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": ", lists and checklists. Type ## and a space for a heading."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "taskList",
+                    "content": [
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": true
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Open this note"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": false
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Start a checklist with [ ] and a space"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "taskItem",
+                        "attrs": {
+                          "checked": false
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Attach a link on the Resources tab"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": "Tags & search",
+          "icon": "🏷️",
+          "description": "Tag topics to group them across branches. Press ⌘/Ctrl + K to search every workspace, topic, note and tag.",
+          "tags": [
+            "tip"
+          ]
+        },
+        {
+          "title": "Make it yours",
+          "icon": "✨",
+          "description": "Start a new workspace from a template on the Templates page, or from scratch. Copy and paste topics with ⌘/Ctrl + C and V, even between workspaces."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "Connect ideas",
+      "to": "Build a hierarchy",
+      "type": "related"
+    },
+    {
+      "from": "Make it yours",
+      "to": "Find your way around",
+      "type": "depends-on",
+      "label": "start with"
+    }
+  ]
+}
