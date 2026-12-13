@@ -1,39 +1,57 @@
 #!/usr/bin/env bash
-# deploy-python.sh - save as deploy.sh in your Python (uv) project.
-# Uploads only committed files (no .git, no .env), lets uv build the environment
-# on the server from uv.lock, switches the live version, restarts the service,
-# health-checks it, and rolls back automatically if the app is not healthy.
+# deploy.sh - Python (uv) project deployment script.
+#
+# Uploads only committed files (no .git, no .env), lets uv build the
+# environment on the server from uv.lock, switches the live version,
+# runs database migrations, restarts the service, health-checks it,
+# and rolls back automatically if the app is not healthy.
+
 set -euo pipefail
 
 # ---------- Settings: edit these lines ----------
-SERVER="home_server"                 # SSH host alias from ~/.ssh/config
-APP="flowfolio_api"                       # systemd service name and folder name under /srv
-HOST="api.flowfolio.emmitone.in"       # same name as server_name in Nginx
-PORT=8000                         # must match the port in the systemd service
-HEALTH_PATH="/"                   # a URL path that returns 200 when the app is healthy
-BRANCH="main"                     # only deploy from this branch
-TEST_CMD=""                       # optional, runs on your laptop, e.g. "uv run pytest -q"
+
+SERVER="home_server"                    # SSH host alias from ~/.ssh/config
+APP="flowfolio_api"                     # systemd service name and folder under /srv
+HOST="api.flowfolio.emmitone.in"        # Same name as server_name in Nginx
+PORT=8000                               # Must match the systemd service port
+HEALTH_PATH="/"                         # URL path returning 200 when healthy
+BRANCH="main"                           # Only deploy from this branch
+TEST_CMD=""                             # Optional local test command, e.g. "uv run pytest -q"
+MIGRATE="yes"                           # yes = run alembic upgrade head; no = skip
+
 # ------------------------------------------------
-KEEP=5                            # releases to keep on the server
-HEALTH_TRIES=10                   # health check attempts
-HEALTH_WAIT=2                     # seconds between attempts
+
+KEEP=5                                  # Releases to keep on server
+HEALTH_TRIES=10                         # Health check attempts
+HEALTH_WAIT=2                           # Seconds between attempts
+
 BASE="/srv/$APP"
-UV_PYTHON_DIR="/opt/uv/python"    # shared folder where uv keeps Python on the server
+UV_PYTHON_DIR="/opt/uv/python"
 
 cd "$(dirname "$0")"
 REL="$(date +%Y%m%d-%H%M%S)"
 RELDIR="$BASE/releases/$REL"
 
-say() { printf '\n==> %s\n' "$*"; }
-die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+say() {
+    printf '\n==> %s\n' "$*"
+}
 
-# 1. Pre-flight checks (nothing is uploaded or restarted if one of these fails)
+die() {
+    printf 'ERROR: %s\n' "$*" >&2
+    exit 1
+}
+
+# 1. Pre-flight checks
 say "Pre-flight checks"
 [ -f pyproject.toml ] || die "pyproject.toml not found in this folder"
 git ls-files --error-unmatch uv.lock >/dev/null 2>&1 \
-  || die "uv.lock is missing or not committed (run: uv lock, then commit it)"
-[ "$(git branch --show-current)" = "$BRANCH" ] || die "not on branch '$BRANCH'"
-[ -z "$(git status --porcelain)" ] || die "uncommitted changes - commit or stash first"
+    || die "uv.lock is missing or not committed (run: uv lock, then commit it)"
+
+[ "$(git branch --show-current)" = "$BRANCH" ] \
+    || die "not on branch '$BRANCH'"
+
+[ -z "$(git status --porcelain)" ] \
+  || die "uncommitted changes - commit or stash first"
 if git ls-files --error-unmatch .env >/dev/null 2>&1; then
   die ".env is tracked by Git and would be uploaded. Run: git rm --cached .env, add it to .gitignore, and change any secrets it held"
 fi
@@ -52,28 +70,52 @@ ssh "$SERVER" "[ -d '$UV_PYTHON_DIR' ] && [ -w '$UV_PYTHON_DIR' ]" \
 ssh "$SERVER" "sudo -n -l systemctl restart '$APP.service' >/dev/null 2>&1" \
   || die "the sudo rule for restarting $APP.service is missing on the server"
 
+# Migration configuration checks
+RUN_MIGRATE=0
+
+case "$MIGRATE" in
+    yes)
+        RUN_MIGRATE=1
+
+        git ls-files --error-unmatch alembic.ini >/dev/null 2>&1 \
+            || die "MIGRATE=\"yes\" but alembic.ini is not committed in the project root"
+
+        ;;
+    no)
+        ;;
+    *)
+        die "MIGRATE must be \"yes\" or \"no\""
+        ;;
+esac
+
 # 2. Optional tests on your laptop
 if [ -n "$TEST_CMD" ]; then
-  say "Running tests"
-  eval "$TEST_CMD"
+    say "Running tests"
+    eval "$TEST_CMD"
 fi
 
-# 3. Upload only the committed files into a new release folder
+# 3. Upload only committed files into a new release folder
 say "Uploading code to $SERVER:$RELDIR"
 PREV="$(ssh "$SERVER" "if [ -L '$BASE/current' ]; then readlink -f '$BASE/current'; fi")"
 if ! git archive --format=tar HEAD | ssh "$SERVER" "mkdir -p '$RELDIR' && tar -x --no-same-owner -C '$RELDIR'"; then
-  ssh "$SERVER" "rm -rf '$RELDIR'" || true
-  die "upload failed - the live site was not changed"
+    ssh "$SERVER" "rm -rf '$RELDIR'" || true
+    die "upload failed - the live site was not changed"
 fi
 
-# 4. Let uv build the environment from uv.lock (it fetches Python if needed)
+# 4. Let uv build the environment from uv.lock
 say "Installing Python and dependencies with uv on the server"
 if ! ssh "$SERVER" "cd '$RELDIR' && UV_PYTHON_INSTALL_DIR='$UV_PYTHON_DIR' UV_PYTHON_PREFERENCE=only-managed uv sync --locked --no-dev --compile-bytecode"; then
-  ssh "$SERVER" "rm -rf '$RELDIR'" || true
-  die "uv sync failed - the live site was not changed (if it mentions the lockfile, run: uv lock, commit, deploy again)"
+    ssh "$SERVER" "rm -rf '$RELDIR'" || true
+    die "uv sync failed - the live site was not changed (if it mentions the lockfile, run: uv lock, commit, deploy again)"
 fi
 
-# 5. Switch the live link, restart the service
+# Verify Alembic is installed in the production environment
+if [ "$RUN_MIGRATE" -eq 1 ] && ! ssh "$SERVER" "[ -x '$RELDIR/.venv/bin/alembic' ]"; then
+    ssh "$SERVER" "rm -rf '$RELDIR'" || true
+    die "alembic is not installed in the production environment. Add it with: uv add alembic (not --dev), commit, and deploy again"
+fi
+
+# 5. Switch the live link and restart the service
 switch_to() {
   ssh "$SERVER" "ln -sfn '$1' '$BASE/current.tmp' && mv -Tf '$BASE/current.tmp' '$BASE/current'"
 }
@@ -84,8 +126,34 @@ healthy() {
   ssh "$SERVER" "for _ in \$(seq 1 $HEALTH_TRIES); do curl -fsS --max-time 5 -o /dev/null 'http://127.0.0.1:$PORT$HEALTH_PATH' && exit 0; sleep $HEALTH_WAIT; done; exit 1"
 }
 
-say "Switching live version and restarting $APP"
+say "Switching live version"
+
 switch_to "$RELDIR"
+
+# Run migrations directly using the new release's virtual environment.
+# The old application keeps serving traffic while migrations run.
+if [ "$RUN_MIGRATE" -eq 1 ]; then
+    say "Running database migrations (alembic upgrade head)"
+
+    if ! ssh "$SERVER" "cd '$RELDIR' && .venv/bin/alembic upgrade head"; then
+        echo "Migration FAILED."
+
+        if [ -n "$PREV" ]; then
+            switch_to "$PREV"
+            ssh "$SERVER" "rm -rf '$RELDIR'" || true
+            echo "Reverted to $PREV. The running app was not restarted."
+        else
+            echo "No previous release to revert to."
+        fi
+
+        exit 1
+    fi
+
+    echo "Migrations completed successfully."
+fi
+
+say "Restarting $APP"
+
 restart_app
 
 # 6. Health check; roll back if the app does not come up
