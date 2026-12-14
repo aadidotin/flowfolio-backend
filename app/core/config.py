@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+import os
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,7 +12,7 @@ from sqlalchemy import URL
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=os.getenv("ENV_FILE", ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -21,7 +22,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: Literal["development", "test", "production"] = "development"
 
     # CORS: origins allowed to call the API from a browser (Vite dev server by default).
-    CORS_ORIGINS: list[str] = Field(default_factory=lambda: ["http://localhost:5173", "http://10.0.0.123:5173"])
+    CORS_ORIGINS: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     # Database
     DATABASE_HOST: str = "localhost"
@@ -89,8 +90,13 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _secrets_differ(self) -> "Settings":
-        if self.JWT_ACCESS_SECRET.get_secret_value() == self.JWT_REFRESH_SECRET.get_secret_value():
-            raise ValueError("JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different")
+        if (
+            self.JWT_ACCESS_SECRET.get_secret_value()
+            == self.JWT_REFRESH_SECRET.get_secret_value()
+        ):
+            raise ValueError(
+                "JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different"
+            )
         return self
 
     @model_validator(mode="after")
@@ -103,9 +109,13 @@ class Settings(BaseSettings):
         if "*" in self.CORS_ORIGINS:
             problems.append("CORS_ORIGINS must list origins explicitly (no '*')")
         if self.DATABASE_ECHO:
-            problems.append("DATABASE_ECHO must be off (it logs every statement and its parameters)")
+            problems.append(
+                "DATABASE_ECHO must be off (it logs every statement and its parameters)"
+            )
         if self.EMAIL_BACKEND != "smtp" or not self.SMTP_HOST or not self.EMAIL_FROM:
-            problems.append("EMAIL_BACKEND must be smtp, with SMTP_HOST and EMAIL_FROM set")
+            problems.append(
+                "EMAIL_BACKEND must be smtp, with SMTP_HOST and EMAIL_FROM set"
+            )
         if not self.FRONTEND_URL.startswith("https://"):
             problems.append("FRONTEND_URL must be an https:// address")
         if problems:
@@ -138,7 +148,9 @@ class Settings(BaseSettings):
 
     @property
     def docs_enabled(self) -> bool:
-        return self.EXPOSE_DOCS if self.EXPOSE_DOCS is not None else not self.is_production
+        return (
+            self.EXPOSE_DOCS if self.EXPOSE_DOCS is not None else not self.is_production
+        )
 
 
 @lru_cache
