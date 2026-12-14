@@ -17,7 +17,7 @@ PORT=8000                               # Must match the systemd service port
 HEALTH_PATH="/"                         # URL path returning 200 when healthy
 BRANCH="main"                           # Only deploy from this branch
 TEST_CMD=""                             # Optional local test command, e.g. "uv run pytest -q"
-MIGRATE="no"                           # yes = run alembic upgrade head; no = skip
+MIGRATE="yes"                           # yes = run alembic upgrade head; no = skip
 
 # ------------------------------------------------
 
